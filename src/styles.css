@@ -1,1 +1,496 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================
+   Popcyclette — Consolidated, fixed CSS
+   Paste this into styles.css (overwrite)
+   ========================================= */
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root{
+  --mint: #B8E7DD;
+  --mint-light: #E8F8F5;
+  --purple: #CDBDE8;
+  --purple-light: #ECE3F7;
+  --yellow: #F8E487;
+  --cream: #FFFDF8;
+  --text-main: #2b2b2b;
+  --text-muted: #555555;
+  --shadow: 0 20px 50px rgba(0,0,0,.10);
+  --radius: 30px;
+}
+
+/* -------------------------
+   Global resets & defenses
+   ------------------------- */
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  max-width: 100%;
+  overflow-x: hidden; /* safe to hide once overflow sources are fixed below */
+}
+
+/* -------------------------
+   Typography
+   ------------------------- */
+h1,h2,h3,h4,h5,h6 { font-family: 'Fredoka', sans-serif; color: var(--text-main); }
+a { text-decoration: none; color: inherit; }
+
+/* -------------------------
+   Navbar
+   ------------------------- */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(280px, 92%, 1180px);
+  padding: 18px 28px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.90);
+  backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 500;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-section img {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.logo-section span {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  font-weight: 700;
+  transition: .25s;
+}
+
+.nav-links a:hover { color: #7A61BF; }
+
+.nav-button {
+  background: linear-gradient(135deg, #A48BDB, #87CFC0);
+  padding: 14px 26px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-align: center;
+  display: inline-block;
+}
+
+/* -------------------------
+   Hero / layout
+   ------------------------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffffff, #fffefb);
+  padding: 120px 8% 60px;
+  overflow: hidden; /* keep hero decorations from affecting layout */
+}
+
+.hero-content {
+  width: min(1200px, 92%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--yellow);
+  color: var(--text-main);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* Headline */
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  color: var(--text-main);
+}
+.hero h1 span { color: #8C6FD9; }
+
+.hero-description {
+  font-size: 1.2rem;
+  line-height: 1.9;
+  max-width: 560px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Buttons */
+.hero-buttons { display:flex; gap:20px; margin-top:45px; flex-wrap:wrap; }
+.primary-btn {
+  background: linear-gradient(135deg, var(--mint), var(--purple));
+  padding: 18px 34px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: var(--text-main) !important;
+  transition: .3s;
+  box-shadow: 0 15px 30px rgba(0,0,0,.12);
+  display: inline-block;
+}
+.primary-btn:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,.18); }
+
+.secondary-btn {
+  background: #ffffff;
+  color: var(--text-muted) !important;
+  padding: 18px 34px;
+  border-radius: 999px;
+  font-weight: 800;
+  border: 2px solid #ececec;
+  transition: .3s;
+  display: inline-block;
+}
+.secondary-btn:hover { transform: translateY(-5px); border-color: #dcdcdc; color: var(--text-main) !important; }
+
+/* Hero image and circle background (made responsive) */
+.hero-image { position: relative; display:flex; justify-content:center; align-items:center; }
+.circle-bg {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(50vw, 540px);
+  height: min(50vw, 540px);
+  background: linear-gradient(135deg, var(--mint), var(--purple));
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: .40;
+  pointer-events: none;
+  top: 0;
+  box-sizing: border-box;
+}
+
+.hero-image img {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  z-index: 3;
+  border-radius: 40px;
+  box-shadow: 0 35px 80px rgba(0,0,0,.18);
+  animation: float 5s ease-in-out infinite;
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+/* -------------------------
+   Decorative blobs & sparkles (responsive)
+   ------------------------- */
+.blob, .sparkle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .55;
+  z-index: 1;
+  pointer-events: none;
+  max-width: 45vw;
+  max-height: 45vw;
+}
+
+/* viewport-based sizes and offsets so they never force page width */
+.blob1 { width: 36vw; height: 36vw; background: var(--mint); left: -10vw; top: -10vw; }
+.blob2 { width: 40vw; height: 40vw; background: var(--purple); right: -10vw; top: 12vw; }
+.blob3 { width: 28vw; height: 28vw; background: var(--yellow); left: 35%; bottom: -10vw; }
+
+/* sparkles positioned with percentages (safe) */
+.sparkle { font-size: 28px; color: #F8E487; animation: twinkle 3s infinite; z-index: 2; }
+.sparkle1 { top: 140px; left: 15%; }
+.sparkle2 { right: 12%; top: 260px; }
+.sparkle3 { left: 48%; bottom: 180px; }
+
+/* scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  z-index: 20;
+}
+.mouse { width: 28px; height: 48px; border-radius: 20px; border: 2px solid var(--text-muted); display:flex; justify-content:center; }
+.wheel { width:5px; height:10px; margin-top:8px; border-radius:20px; background:var(--text-muted); animation: scrollWheel 2s infinite; }
+
+/* -------------------------
+   Services / Products / Cards
+   ------------------------- */
+section { padding: 120px 8%; position: relative; box-sizing: border-box; }
+.section-header { max-width: 720px; margin: 0 auto 70px; text-align:center; position: relative; z-index:2; }
+.section-tag { display:inline-block; background:var(--purple-light); color:#7A61BF; padding:10px 22px; border-radius:999px; font-weight:800; letter-spacing:2px; font-size:.85rem; margin-bottom:25px; text-transform:uppercase; }
+
+.section-header h2, .products-text h2 { font-family:'Fredoka', sans-serif; font-size:3rem; line-height:1.1; margin-bottom:20px; color:var(--text-main); }
+.section-header p, .products-text p { font-size:1.15rem; color:var(--text-muted); line-height:1.8; font-weight:600; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.service-card {
+  background: #ffffff;
+  padding: 45px;
+  border-radius: 35px;
+  position: relative;
+  overflow: hidden;
+  transition: .35s;
+  box-shadow: 0 20px 40px rgba(0,0,0,.06);
+  border: 1px solid rgba(0,0,0,.05);
+  min-width: 0; /* allow flex/grid children to shrink */
+}
+
+.emoji { width:90px; height:90px; display:flex; justify-content:center; align-items:center; font-size:2.8rem; border-radius:28px; margin-bottom:30px; background: linear-gradient(135deg, var(--mint-light), #ffffff); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+
+.service-card h3 { font-size:1.6rem; margin-bottom:15px; color:var(--text-main); font-family:'Fredoka', sans-serif; }
+.service-card p { color:var(--text-muted); line-height:1.9; font-size:1.05rem; font-weight:600; }
+
+/* subtle decorative circles inside cards */
+.service-card:nth-child(1)::after { content:""; position:absolute; width:170px; height:170px; background:var(--mint); border-radius:50%; top:-70px; right:-70px; opacity:.20; }
+.service-card:nth-child(2)::after { content:""; position:absolute; width:170px; height:170px; background:var(--purple); border-radius:50%; top:-70px; right:-70px; opacity:.20; }
+.service-card:nth-child(3)::after { content:""; position:absolute; width:170px; height:170px; background:var(--yellow); border-radius:50%; top:-70px; right:-70px; opacity:.25; }
+
+/* -------------------------
+   Products section
+   ------------------------- */
+.products-section { background:#ffffff; border-top:1px solid rgba(0,0,0,0.05); position:relative; z-index:2; }
+.products-wrapper { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; box-sizing:border-box; }
+.products-images { position:relative; height:500px; display:flex; justify-content:center; align-items:center; }
+.product-card { display:flex; justify-content:center; align-items:center; border-radius:40px; box-shadow:0 25px 50px rgba(0,0,0,0.1); background:var(--mint-light); animation: float 6s ease-in-out infinite; min-width:0; }
+.product-card.large { width:280px; height:380px; font-size:6rem; z-index:3; }
+.product-card.small { position:absolute; width:180px; height:250px; font-size:3.5rem; z-index:2; animation-delay:1s; }
+.product-card.small.purple { background:var(--purple-light); left:5%; top:10%; transform:rotate(-15deg); }
+.product-card.small.yellow { background:var(--yellow); right:5%; bottom:10%; transform:rotate(15deg); animation-delay:2s; }
+
+.product-features { display:flex; gap:15px; flex-wrap:wrap; margin:30px 0 45px 0; }
+.product-features div { background:var(--cream); border:1px solid rgba(0,0,0,0.05); padding:12px 24px; border-radius:999px; font-weight:800; color:var(--text-main); box-shadow:0 5px 15px rgba(0,0,0,0.03); }
+
+/* -------------------------
+   Animations
+   ------------------------- */
+@keyframes float { 0%{ transform: translateY(0);} 50%{ transform: translateY(-18px);} 100%{ transform: translateY(0);} }
+@keyframes twinkle { 0%,100%{ opacity:.4; transform: scale(.8);} 50%{ opacity:1; transform: scale(1.2);} }
+@keyframes scrollWheel { 0%{ transform: translateY(0); opacity:1;} 100%{ transform: translateY(18px); opacity:0;} }
+@keyframes floatIcon { 0%{ transform: translateY(0);} 50%{ transform: translateY(-8px);} 100%{ transform: translateY(0);} }
+
+/* -------------------------
+   Accessibility / safety
+   ------------------------- */
+img, svg { max-width: 100%; height: auto; display: block; }
+
+/* -------------------------
+   Responsive: mobile first adjustments
+   ------------------------- */
+@media (max-width: 768px) {
+  /* Navbar stacks and centers */
+  .navbar {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 95%;
+    padding: 12px 15px;
+  }
+
+  .logo-section { justify-content: center; width: 100%; }
+  .nav-links { justify-content: center; width: 100%; gap: 12px; }
+  .nav-links a:not(.nav-button) { display: none; } /* keep CTA visible */
+  .nav-button { text-align: center; width: auto; }
+
+  /* Hero stacks */
+  .hero { padding-top: 100px; min-height: auto; }
+  .hero-content { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 20px; }
+  .hero-image { order: -1; }
+  .hero-image img { max-width: 280px; margin: 0 auto; }
+
+  /* circle-bg smaller on mobile */
+  .circle-bg { width: min(60vw, 320px); height: min(60vw, 320px); top: -10px; }
+
+  /* hide heavy decorations that may still cause issues on small phones */
+  .blob, .sparkle, .scroll-indicator { display: none; }
+
+  /* stack grids */
+  .services-grid, .products-wrapper { grid-template-columns: 1fr; gap: 20px; }
+  .products-images { height: auto; margin-bottom: 30px; }
+  .products-wrapper { display: flex; flex-direction: column; }
+}
+
+/* Extra small screens safety */
+@media (max-width: 480px) {
+  .blob, .sparkle, .circle-bg { display: none !important; }
+  .hero h1 { font-size: 2rem; }
+  .nav-button { width: 100%; padding: 12px 18px; }
+}
+
+
+/* ===== Button + hero controls fix ===== */
+
+/* Ensure button containers behave predictably */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  margin-top: 45px;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* desktop: keep left alignment with hero text */
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Make buttons inline-flex so content centers vertically */
+.primary-btn,
+.secondary-btn,
+.nav-button,
+.primary-btn:link,
+.secondary-btn:link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  min-width: 0; /* allow shrinking inside flex containers */
+}
+
+/* Prevent buttons from forcing layout width */
+.primary-btn,
+.secondary-btn {
+  max-width: 100%;
+}
+
+/* Desktop visual sizes (unchanged look) */
+.primary-btn { padding: 18px 34px; }
+.secondary-btn { padding: 18px 34px; }
+
+/* Small tweak for the small feature chips row under buttons */
+.hero-features {
+  display: flex;
+  gap: 18px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* Make feature items shrink safely */
+.hero-features div {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* ===== Mobile behavior (stack and center) ===== */
+@media (max-width: 768px) {
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center; /* center buttons under the headline */
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  /* Make CTA buttons full-width but constrained so they don't overflow */
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+    max-width: 360px; /* keeps them visually balanced on wide phones */
+    padding: 14px 20px;
+    font-weight: 800;
+  }
+
+  /* Keep the nav CTA (top-right) visible but not forcing width */
+  .nav-button {
+    width: auto;
+    padding: 12px 20px;
+  }
+
+  /* Center the small feature chips */
+  .hero-features {
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+/* Extra small screens safety */
+@media (max-width: 480px) {
+  .primary-btn,
+  .secondary-btn {
+    max-width: 100%;
+    padding: 12px 16px;
+  }
+
+  .nav-button {
+    width: 100%;
+    max-width: 320px;
+  }
+  
+  .navbar{ border-radius: 50px; position: relative;}
+}
+
+/* ===== Defensive: ensure no button causes overflow ===== */
+.primary-btn, .secondary-btn, .nav-button {
+  overflow: visible;
+  word-break: keep-all;
+}
+
+/* Optional: restore left alignment on larger hero text blocks */
+@media (min-width: 769px) {
+  .hero-buttons { justify-content: flex-start; }
+  .hero-features { justify-content: flex-start; }
+}
+
+
